@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🎵 AI Music Studio</h1>
+    <p>Pitch Changer & AI Karaoke Maker</p>
+
+    <div class="card">
+
+        <form action="/process" method="POST" enctype="multipart/form-data">
+
+            <input type="file"
+                   name="audio"
+                   accept=".mp3,.wav,.m4a,.flac,.ogg"
+                   required>
+
+            <br><br>
+
+            <label><b>Select Mode</b></label>
+
+            <br><br>
+
+            <input type="radio"
+                   name="mode"
+                   value="pitch"
+                   checked>
+
+            Pitch Changer
+
+            <br><br>
+
+            <input type="radio"
+                   name="mode"
+                   value="karaoke">
+
+            AI Karaoke Maker
+
+            <br><br>
+
+            <label><b>Pitch Shift</b></label>
+
+            <br>
+
+            <input type="range"
+                   id="pitch"
+                   name="pitch"
+                   min="-12"
+                   max="12"
+                   value="0">
+
+            <span id="pitchValue">0</span>
+
+            <br><br>
+
+            <button type="submit">
+
+                🚀 Process Audio
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% endblock %}
